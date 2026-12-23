@@ -10,8 +10,9 @@ import OpenAI from "openai";
 import { v2 as cloudinary } from "cloudinary";
 import { PrismaClient } from "@prisma/client";
 
-const app=express(), prisma=new PrismaClient(), port=process.env.API_PORT||4000;
-app.use(cors({origin:["http://localhost:3000"],credentials:true}));
+const app=express(), prisma=new PrismaClient(), port=process.env.PORT||process.env.API_PORT||4000;
+const webUrl=process.env.WEB_URL?.replace(/\/+$/,"");
+app.use(cors({origin:["http://localhost:3000",...(webUrl?[webUrl]:[])],credentials:true}));
 app.use(express.json({limit:"8mb"})); app.use(cookieParser());
 const ai=process.env.OPENAI_API_KEY?new OpenAI({apiKey:process.env.OPENAI_API_KEY}):null;
 cloudinary.config({cloud_name:process.env.CLOUDINARY_CLOUD_NAME,api_key:process.env.CLOUDINARY_API_KEY,api_secret:process.env.CLOUDINARY_API_SECRET});
