@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useState} from "react";import {useParams} from "next/navigation";
-const API=process.env.NEXT_PUBLIC_API_URL||"http://localhost:4000";
+const API=process.env.NEXT_PUBLIC_API_URL||(process.env.NODE_ENV==="production"?"/api":"http://localhost:4000");
 export default function Site(){
   const {slug}=useParams(),[data,setData]=useState(null),[err,setErr]=useState(""),[msg,setMsg]=useState(""),[split,setSplit]=useState([50,50,50]),[idx,setIdx]=useState(0);
   useEffect(()=>{const t=setInterval(()=>setIdx(i=>i+1),3000);return()=>clearInterval(t)},[]);
